@@ -1,0 +1,26 @@
+{
+  "id": "fact",
+  "name": "正确性与全局一致性",
+  "aliases": ["正确性", "事实", "一致性", "数据", "公式", "全局约定", "坐标系", "口径", "核对"],
+  "description": "核查客观事实、公式推导与Python算术复算、穿透底层工程真源（模型/电路/代码/原始实验日志）、跨章全局零冲突（XY坐标系/电机与材料命名/时间与kWh单位口径统一）、图文一致，并执行数据去伪存真（删除不重要且无任何依据的拍脑袋估算与伪精确小数）。",
+  "granularity": "paragraph",
+  "chunk_size": 25,
+  "review_stance": "neutral",
+  "allow_outline_edit": false,
+  "prompt_file": "prompts/fact.md",
+  "interrogation_seeds": [],
+  "guards": {
+    "require_fresh_subagent": true,
+    "blind_sanitize": true,
+    "require_same_model": true,
+    "require_thinking": true,
+    "require_global_read": true,
+    "require_tool_evidence": ["image_read_if_present", "python_calc_if_math"],
+    "canary": {
+      "enabled": true,
+      "count": 1,
+      "profile": "factual_subtle"
+    }
+  },
+  "gates": ["convention_gate", "regression_gate"]
+}

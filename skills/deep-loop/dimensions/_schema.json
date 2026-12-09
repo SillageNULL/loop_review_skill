@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deep Loop v2.0 Dimension Definition",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "aliases",
+    "description",
+    "granularity",
+    "chunk_size",
+    "review_stance",
+    "allow_outline_edit",
+    "prompt_file",
+    "guards",
+    "gates"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,31}$" },
+    "name": { "type": "string", "minLength": 2 },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "description": { "type": "string", "minLength": 4 },
+    "granularity": { "type": "string", "enum": ["sentence", "paragraph", "section", "chapter"] },
+    "chunk_size": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "review_stance": { "type": "string", "enum": ["neutral", "interrogative"] },
+    "allow_outline_edit": { "type": "boolean" },
+    "prompt_file": { "type": "string" },
+    "interrogation_seeds": { "type": "array", "items": { "type": "string" } },
+    "guards": {
+      "type": "object",
+      "required": ["require_fresh_subagent", "blind_sanitize", "require_same_model", "require_thinking", "require_global_read", "require_tool_evidence", "canary"],
+      "properties": {
+        "require_fresh_subagent": { "type": "boolean" },
+        "blind_sanitize": { "type": "boolean" },
+        "require_same_model": { "type": "boolean" },
+        "require_thinking": { "type": "boolean" },
+        "require_global_read": { "type": "boolean" },
+        "require_tool_evidence": { "type": "array", "items": { "type": "string", "enum": ["image_read_if_present", "python_calc_if_math"] } },
+        "canary": {
+          "type": "object",
+          "required": ["enabled", "count", "profile"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "count": { "type": "integer", "minimum": 0, "maximum": 5 },
+            "profile": { "type": "string", "enum": ["none", "factual_subtle", "structural_misfit"] }
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["convention_gate", "regression_gate", "compression_gate", "readability_gate"] }
+    }
+  }
+}

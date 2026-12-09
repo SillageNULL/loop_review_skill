@@ -1,0 +1,30 @@
+{
+  "id": "readability",
+  "name": "可读性与去AI腔润色",
+  "aliases": ["可读性", "易读性", "润色", "文风", "去AI腔", "流畅度", "语言", "去模板"],
+  "description": "在保证正确性100%零回退的绝对底线下，对标成熟优秀学位论文提升阅读呼吸感：拆解憋气超长句与大砖块段、降正文数据密度（成批参数归表，正文走“约束→依据→结论”自然叙事）、消除满屏生硬跨章报幕（如“承接第X章”）、打破各章引言与小结同模八股、清理非术语AI紧绷词。",
+  "granularity": "paragraph",
+  "chunk_size": 25,
+  "review_stance": "interrogative",
+  "allow_outline_edit": false,
+  "prompt_file": "prompts/readability.md",
+  "interrogation_seeds": [
+    "本段是否存在读起来憋气的超长嵌套句（>=100~150字）、密集砖块段（>=350~400字），或在正文里机械罗列一串孤立参数与多层括号？",
+    "是否存在不必要的生硬跨章报幕（如“承接第X章”“呼应第X.X节”“为第X章奠定基础”）、与相邻章节高度雷同的模板八股起笔/小结，或非术语 AI 紧绷词（确立/构建/依托/链路/收束/兜底/统筹）？",
+    "对照成熟工科硕士论文，本段能否改得主干更清晰、长短句错落、更像人类研究者自然写作，同时确保数值、单位、工况边界、主语归属、公式符号与图文引用100%零偏移？"
+  ],
+  "guards": {
+    "require_fresh_subagent": true,
+    "blind_sanitize": true,
+    "require_same_model": true,
+    "require_thinking": true,
+    "require_global_read": false,
+    "require_tool_evidence": [],
+    "canary": {
+      "enabled": false,
+      "count": 0,
+      "profile": "none"
+    }
+  },
+  "gates": ["convention_gate", "regression_gate", "compression_gate", "readability_gate"]
+}

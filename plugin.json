@@ -1,0 +1,20 @@
+{
+  "name": "deep-loop",
+  "displayName": "Deep Loop — 论文深度优化与联席裁决引擎",
+  "version": "2.0.0",
+  "description": "Modular academic paper & thesis optimization engine with 5 MECE review dimensions, anti-laziness verification guards, optional Codex co-review, deterministic local gates, and programmatic 3/4-column process ledgers.",
+  "author": {
+    "name": "SillageNULL",
+    "url": "https://github.com/SillageNULL"
+  },
+  "homepage": "https://github.com/SillageNULL/loop_review_skill",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SillageNULL/loop_review_skill.git"
+  },
+  "suggestedPrompts": [
+    "使用 deep-loop 对我的论文执行 1 轮可读性与去 AI 腔检查",
+    "使用 deep-loop 依次优化正确性与逻辑去冗，要求正确性连续 1 轮零检出验收",
+    "使用 deep-loop 结合 Codex 联席审查论文全文，并输出 4 列逐单元过程记录表"
+  ]
+}

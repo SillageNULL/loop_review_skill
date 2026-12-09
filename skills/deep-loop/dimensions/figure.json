@@ -1,0 +1,30 @@
+{
+  "id": "figure",
+  "name": "图表质量、真实性与价值审查",
+  "aliases": ["图表", "配图", "图片", "图质量", "插图", "审美"],
+  "description": "强制通过 read_file 逐图亲眼视觉验收，以苛刻读者视角拷问每一幅图与每一张表：数据来源是否扎实可靠、该图/子图对论证是否真正必要（剔除纯凑数或无用解析子图）、单图是否抓住单一重点且少字直观、标注箭头指向有无错位与文字遮挡、视觉风格是否极素低调统一（拒绝花里胡哨一眼AI感，保护真实CAD模型/EDA电路/实机界面原版截图）、真图与示意图及图/表表达方式是否得当。",
+  "granularity": "chapter",
+  "chunk_size": 2,
+  "review_stance": "interrogative",
+  "allow_outline_edit": false,
+  "prompt_file": "prompts/figure.md",
+  "interrogation_seeds": [
+    "本章每一幅图（含所有子图）的数据与内容到底从哪来的？它对核心论证有什么不可替代的作用？如果直接删掉某个子图或整张图，论证会不会受影响？",
+    "逐张打开图片目视检查：是否存在想表达的内容太多、文字密密麻麻不直观、标注引出线/箭头指向错误部件、文字压线重叠或裁切的问题？",
+    "整章视觉风格是否极素、低调、简洁、整齐？是否存在花里胡哨的一眼AI感、疑似伪造失真的模型截图，或本该用真实模型/实物图/直观曲线替代冗长表格之处？"
+  ],
+  "guards": {
+    "require_fresh_subagent": true,
+    "blind_sanitize": true,
+    "require_same_model": true,
+    "require_thinking": true,
+    "require_global_read": true,
+    "require_tool_evidence": ["image_read_if_present"],
+    "canary": {
+      "enabled": false,
+      "count": 0,
+      "profile": "none"
+    }
+  },
+  "gates": ["convention_gate"]
+}

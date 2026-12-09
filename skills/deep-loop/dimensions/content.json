@@ -1,0 +1,31 @@
+{
+  "id": "content",
+  "name": "结构、逻辑主线与去冗纯净",
+  "aliases": ["内容", "内容性", "逻辑", "逻辑性", "结构", "去冗", "精简", "纯净度", "大纲", "宏观", "盲审"],
+  "description": "跳出AI保守惯性与旧稿束缚，对标同类优秀学位论文与顶刊，按清晰主线狠砍伪重点与冗杂枝蔓：严守各章边界（第1章零具体实现剧透、第2章不抢跑细节、前5章不提第6章、综述层层递进），彻底清除过程性语句/调试排障史/AI思考与提示残留/防御性免责词/历史幽灵，去说明书与代码抄录腔，消除跨章数字复读机（同时守住综述与机理学术厚度）。默认锁死大纲；传入 --allow-outline-edit 时同步重审章纲结构与简洁直观标题。",
+  "granularity": "section",
+  "chunk_size": 4,
+  "review_stance": "interrogative",
+  "allow_outline_edit": false,
+  "prompt_file": "prompts/content.md",
+  "interrogation_seeds": [
+    "本节每一段是否严格服务于全篇核心主线与本节职责？是否存在偏离主线、第1/2章越界剧透具体实现、前5章提前提第6章，或章节间重复陈述？",
+    "是否存在本不该出现在正式学位论文里的内容：版本演进/排障调试过程史、AI思考或用户提示残留、防御性免责话术、占位词，或早已淘汰的历史幽灵概念？",
+    "是否写成芯片手册/固件说明书或大段代码抄录（如总架构混入引脚/寄存器/毫秒轮询/非必要厂家型号），或沦为与图表/他章重复念叨同一批数字的“复读机”？",
+    "若大刀阔斧删减或压缩本节最弱的段落，论文论证闭环究竟会断在哪里？请用具体因果证据举证作答（严禁以空洞套话放行）。"
+  ],
+  "guards": {
+    "require_fresh_subagent": true,
+    "blind_sanitize": true,
+    "require_same_model": true,
+    "require_thinking": true,
+    "require_global_read": true,
+    "require_tool_evidence": [],
+    "canary": {
+      "enabled": true,
+      "count": 1,
+      "profile": "structural_misfit"
+    }
+  },
+  "gates": ["convention_gate", "regression_gate", "compression_gate"]
+}

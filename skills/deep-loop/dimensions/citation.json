@@ -1,0 +1,26 @@
+{
+  "id": "citation",
+  "name": "参考文献真实性与精准适配",
+  "aliases": ["参考文献", "文献", "引文", "引用", "zotero"],
+  "description": "专项核查全篇参考文献的真实可检索性（DOI/谷歌学术/CNKI/Zotero可查验，杜绝虚构与元数据错漏）、逐处审核引文内容与正文插入位置是否精准匹配支撑（严禁拿无关文献乱插凑数）、排查7类应引未引缺口，并校验正文顺序编码严格单调递增、无断号且与文末列表100%一一对应。",
+  "granularity": "section",
+  "chunk_size": 5,
+  "review_stance": "neutral",
+  "allow_outline_edit": false,
+  "prompt_file": "prompts/citation.md",
+  "interrogation_seeds": [],
+  "guards": {
+    "require_fresh_subagent": true,
+    "blind_sanitize": true,
+    "require_same_model": true,
+    "require_thinking": true,
+    "require_global_read": true,
+    "require_tool_evidence": [],
+    "canary": {
+      "enabled": false,
+      "count": 0,
+      "profile": "none"
+    }
+  },
+  "gates": ["convention_gate", "regression_gate"]
+}
